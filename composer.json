@@ -16,7 +16,8 @@
   },
   "autoload-dev": {
     "psr-4": {
-      "Bdf\\Queue\\Tests\\": "tests/Fixtures"
+      "Bdf\\Queue\\Tests\\": "tests/Fixtures",
+      "Bdf\\Queue\\": "tests/"
     }
   },
   "minimum-stability": "dev",
@@ -45,11 +46,12 @@
     "symfony/phpunit-bridge": "~5.4|~6.0|~7.0|~8.0",
     "symfony/var-dumper": "~5.4|~6.0|~7.0|~8.0",
     "vimeo/psalm": "~5.22 | ~7.0",
-    "predis/predis": "~1.1.0",
+    "predis/predis": "~1.1|~2.0|~3.0",
     "friendsofphp/php-cs-fixer": "^3.0"
   },
   "suggest": {
     "ext-redis": "Required to use the Redis queue driver",
+    "predis/predis": "Alternative to use the redis extension",
     "aws/aws-sdk-php": "Required to use the SQS queue driver (~3.0).",
     "iron-io/iron_mq": "Required to use the iron queue driver (~2.0).",
     "pda/pheanstalk": "Required to use the beanstalk queue driver (~3.0).",
