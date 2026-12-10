@@ -244,6 +244,7 @@ class PRedis implements RedisInterface
         $pubsub = $this->redis->pubSubLoop();
         $pubsub->psubscribe($patterns);
 
+        /** @psalm-suppress UndefinedClass */
         $kind = class_exists(PubSubConsumerV3::class) ? PubSubConsumerV3::PMESSAGE : PubSubConsumerV1::PMESSAGE;
 
         try {
