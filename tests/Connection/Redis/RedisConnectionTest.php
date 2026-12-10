@@ -21,7 +21,6 @@ class RedisConnectionTest extends TestCase
      * @var RedisInterface|MockObject
      */
     private $redis;
-    /**
 
     /**
      * 

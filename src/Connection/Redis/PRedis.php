@@ -7,8 +7,12 @@ use Bdf\Queue\Connection\Exception\ConnectionLostException;
 use Bdf\Queue\Connection\Exception\ServerException;
 use Predis\Client;
 use Predis\Connection\ConnectionException;
-use Predis\PubSub\Consumer as PubSubConsumer;
+use Predis\PubSub\Consumer as PubSubConsumerV1;
+use Predis\Consumer\PubSub\Consumer as PubSubConsumerV3;
 use Predis\Response\ServerException as BaseServerException;
+use Predis\TimeoutException;
+
+use function class_exists;
 
 /**
  * PRedis
@@ -240,16 +244,18 @@ class PRedis implements RedisInterface
         $pubsub = $this->redis->pubSubLoop();
         $pubsub->psubscribe($patterns);
 
+        /** @psalm-suppress UndefinedClass */
+        $kind = class_exists(PubSubConsumerV3::class) ? PubSubConsumerV3::PMESSAGE : PubSubConsumerV1::PMESSAGE;
+
         try {
             /** @var object $message */
             foreach ($pubsub as $message) {
-                ++$count;
-
-                if ($message->kind === PubSubConsumer::PMESSAGE) {
+                if ($message->kind === $kind) {
+                    ++$count;
                     $callback($message->pattern, $message->channel, $message->payload);
                 }
             }
-        } catch (ConnectionException $exception) {
+        } catch (ConnectionException|TimeoutException $exception) {
             // Timeout
         }
 
